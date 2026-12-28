@@ -73,7 +73,7 @@ window.__ModuleLoader__.load({
 					const [retryTick, setRetryTick] = useState(0);
 					const directory = useMemo(() => {
 						try {
-							return getDirectory(sessionId);
+							return getDirectory(sessionId) ?? null;
 						} catch {
 							return null;
 						}
@@ -81,9 +81,10 @@ window.__ModuleLoader__.load({
 
 					useEffect(() => {
 						if (directory !== null) return undefined;
-						const timer = window.setTimeout(() => setRetryTick((value) => value + 1), RETRY_MS);
+						const delay = Math.min(RETRY_MS * 2 ** Math.min(retryTick, 4), 10000);
+						const timer = window.setTimeout(() => setRetryTick((value) => value + 1), delay);
 						return () => window.clearTimeout(timer);
-					}, [directory]);
+					}, [directory, sessionId, retryTick]);
 
 					useEffect(() => {
 						try {
