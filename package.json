@@ -2,7 +2,7 @@
   "name": "@stars-twinkle/dsh-message-model-badge",
   "version": "1.2.5",
   "description": "Shows the model and reasoning level that produced each reply under the turn in the DSH conversation.",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "author": "Stars-Twinkle",
   "homepage": "https://github.com/Stars-Twinkle/dsh-message-model-badge#readme",
   "repository": {
